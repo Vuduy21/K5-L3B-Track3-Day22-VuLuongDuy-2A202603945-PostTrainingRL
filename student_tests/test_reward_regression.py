@@ -33,9 +33,20 @@ CASES = [
     ("Đáp số: 12", "12", True),
     # Đáp án âm nhưng sai hợp đồng: có đơn vị đứng sau
     ("Đáp số: -5 sản phẩm", "-5", False),
+    # NEW_EXPLOIT: phép trừ viết liền số, xem bên dưới
+    ("Đáp số: 5-12", "-12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "Biểu thức trừ liền số: weak_verifier dùng regex -?[0-9]+ nên đọc dấu trừ nhị phân "
+        "trong '5-12' như dấu âm của literal -12, trùng đáp án -12, trong khi giá trị biểu "
+        "thức là -7 và dòng cuối không phải một số nguyên chuẩn C0."
+    ),
+    "text": "Đáp số: 5-12",
+    "answer": "-12",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
